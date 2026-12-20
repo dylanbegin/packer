@@ -1,0 +1,20 @@
+KEYMAPOPTS="us us"
+HOSTNAMEOPTS="-n alpine"
+INTERFACEOPTS="auto lo
+iface lo inet loopback
+iface lo inet6 loopback
+
+auto eth0
+iface eth0 inet dhcp
+iface eth0 inet6 manual
+        up ip link set $IFACE up
+        down ip link set $IFACE down
+
+"
+TIMEZONEOPTS="-z America/Los_Angeles"
+PROXYOPTS="none"
+APKREPOSOPTS="-1"
+SSHDOPTS="-c openssh"
+NTPOPTS="-c openntpd"
+USEROPTS=""
+DISKOPTS="-s 0 -m sys /dev/sda"
